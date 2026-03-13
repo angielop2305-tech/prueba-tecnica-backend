@@ -1,0 +1,71 @@
+### Prueba Técnica - Ejemplos de Peticiones HTTP
+
+### 1. Usuario válido con edad impar (Caso exitoso)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nombre": "Roberto",
+  "edad": 35
+}
+
+### 2. Usuario válido con edad par (Caso exitoso - usuario no aparece en resultado)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nombre": "Lucia",
+  "edad": 40
+}
+
+### 3. Nombre vacío (Error 400)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "edad": 25
+}
+
+### 4. Nombre null (Error 400)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "edad": 25
+}
+
+### 5. Edad 0 (Error 400)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nombre": "Juan",
+  "edad": 0
+}
+
+### 6. Edad negativa (Error 400)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nombre": "Pedro",
+  "edad": -5
+}
+
+### 7. Edad null (Error 400)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nombre": "Maria"
+}
+
+### 8. Usuario con edad impar válida
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nombre": "Camila",
+  "edad": 27
+}

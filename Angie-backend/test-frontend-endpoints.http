@@ -1,0 +1,82 @@
+### NUEVOS ENDPOINTS PARA EL FRONTEND
+
+### 1. Obtener todas las personas
+GET http://localhost:8080/api/personas
+Accept: application/json
+
+### 2. Filtrar personas por nombre (Juan)
+GET http://localhost:8080/api/personas?nombre=Juan
+Accept: application/json
+
+### 3. Filtrar personas por nombre (Ana)
+GET http://localhost:8080/api/personas?nombre=Ana
+Accept: application/json
+
+### 4. Filtrar personas por nombre parcial (ar)
+GET http://localhost:8080/api/personas?nombre=ar
+Accept: application/json
+
+### 5. Obtener edad máxima
+GET http://localhost:8080/api/personas/edad-maxima
+Accept: application/json
+
+### 6. Obtener edad de Juan
+GET http://localhost:8080/api/personas/edad?nombre=Juan
+Accept: application/json
+
+### 7. Obtener edad de Ana
+GET http://localhost:8080/api/personas/edad?nombre=Ana
+Accept: application/json
+
+### 8. Obtener edad de persona inexistente (debe fallar)
+GET http://localhost:8080/api/personas/edad?nombre=NoExiste
+Accept: application/json
+
+### ========================================
+### ENDPOINTS ORIGINALES DE LA PRUEBA TÉCNICA
+### ========================================
+
+### 9. Procesar ejemplo por defecto (con números negativos)
+GET http://localhost:8080/api/personas/prueba
+Accept: application/json
+
+### 10. Filtrar personas con edades impares
+POST http://localhost:8080/api/personas/filtrar-impares
+Content-Type: application/json
+
+{
+  "Ana": 25,
+  "Carlos": 30,
+  "Juan": 17,
+  "Laura": 42,
+  "Sofía": 29,
+  "Diego": 36,
+  "Miguel": 33
+}
+
+### 11. POST /usuarios (endpoint original)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nombre": "Roberto",
+  "edad": 35
+}
+
+### 12. POST /usuarios con nombre vacío (debe fallar)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "edad": 25
+}
+
+### 13. POST /usuarios con edad 0 (debe fallar)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nombre": "Juan",
+  "edad": 0
+}
